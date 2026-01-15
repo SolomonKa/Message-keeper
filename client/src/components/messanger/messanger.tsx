@@ -1,0 +1,128 @@
+import Cards from "../Cards/Cards";
+import "./messanger.css";
+import { useEffect, useState } from "react";
+import type MessageType from "../../type/MessageType";
+
+type placeholderType = {
+  text: string;
+  name: string;
+};
+
+const initialPlaceholder = {
+  text: "Écrit ton souhait, une blague ou quoi que ce soit d'autre...",
+  name: "Signe si tu sohuet...",
+};
+
+function Messanger() {
+  const [inputContent, setInputContent] = useState<MessageType>({
+    message: "",
+    user_name: null,
+  });
+  const [messagesFromBackend, setMessagesFromBackend] = useState<MessageType[]>(
+    [],
+  );
+  const [placeholders, setPlaceholders] =
+    useState<placeholderType>(initialPlaceholder);
+
+  const handleInputs = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+  ) => {
+    const { name, value } = e.target;
+
+    setInputContent((prev) => {
+      return {
+        ...prev,
+        [name === "content" ? "message" : name]: value,
+      };
+    });
+  };
+
+  useEffect(() => {
+    fetchAllMessages();
+  }, []);
+
+  async function fetchData() {
+    try {
+      const res = await fetch("http://localhost:3310/api/messanger", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(inputContent),
+      });
+
+      if (!res.ok) throw new Error("Insert Failed");
+
+      const newMessage = await res.json();
+      console.log("Message inserted", newMessage);
+
+      setInputContent({ message: "", user_name: null });
+      await fetchAllMessages();
+    } catch (err) {
+      console.error("Error", err);
+    }
+  }
+
+  async function fetchAllMessages() {
+    try {
+      const res = await fetch("http://localhost:3310/api/messanger");
+      const message = await res.json();
+      setMessagesFromBackend(message);
+    } catch (err) {
+      console.error("GET Error", err);
+    }
+  }
+
+  return (
+    <>
+      <section className="main-section">
+        <div className="main-container">
+          <h1 className="title">Gardien des souhaits pour Kevin</h1>
+          <h2 className="sub-title">Partage tes vœux, pensées ou blagues</h2>
+          <form className="message-input-wraper">
+            <textarea
+              className="text-input"
+              placeholder={placeholders.text}
+              name="content"
+              value={inputContent.message}
+              onChange={handleInputs}
+            />
+            <input
+              className="name-input"
+              type="text"
+              placeholder={placeholders.name}
+              name="user_name"
+              value={inputContent.user_name || ""}
+              onChange={handleInputs}
+            />
+            <button
+              type="submit"
+              className="add-button"
+              onClick={(e) => {
+                e.preventDefault();
+                setPlaceholders(initialPlaceholder);
+                fetchData();
+              }}
+            >
+              Ajouter un Vœu
+            </button>
+          </form>
+        </div>
+      </section>
+      <section className="printable">
+        <div className="message-content" id="printable">
+          {messagesFromBackend
+            .filter((i) => i.message !== "")
+            .map((m) => (
+              <Cards message={m} key={m.id} />
+            ))}
+        </div>
+        <button type="button" onClick={() => window.print()}>
+          Print Messages
+        </button>
+      </section>
+    </>
+  );
+}
+
+export default Messanger;

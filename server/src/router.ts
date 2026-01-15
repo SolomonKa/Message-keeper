@@ -2,16 +2,11 @@ import express from "express";
 
 const router = express.Router();
 
-/* ************************************************************************* */
-// Define Your API Routes Here
-/* ************************************************************************* */
-
 // Define item-related routes
-import itemActions from "./modules/item/itemActions";
+import MessageActions from "./modules/item/messageActions";
 
-router.get("/api/items", itemActions.browse);
-router.get("/api/items/:id", itemActions.read);
-router.post("/api/items", itemActions.add);
+router.post("/api/messanger", MessageActions.add);
+router.get("/api/messanger", MessageActions.brows);
 
 /* ************************************************************************* */
 

@@ -1,0 +1,54 @@
+@import "./reset.css";
+@import "./variables.css";
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: "Georgia", serif;
+  min-height: 100vh;
+}
+
+.main-section {
+  max-width: 75%;
+  margin: 0 auto;
+}
+
+.main-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100dvh;
+}
+
+.message-content {
+  background-color: var(--background);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 3rem;
+}
+
+.printable {
+  max-width: 94%;
+}
+
+@media print {
+  body * {
+    visibility: hidden; /* hide everything */
+  }
+
+  #printable,
+  #printable * {
+    visibility: visible;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  #printable {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+  }
+}

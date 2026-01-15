@@ -1,0 +1,22 @@
+:root {
+  --background: rgb(255, 250, 245);
+  --foreground: rgb(51, 51, 51);
+  --primary: rgb(233, 150, 122);
+  --accent: rgb(95, 158, 160);
+
+  /* Message Colors */
+
+  /* --Soft-Rose: rgb(255, 105, 130); 
+  --Lavender: rgb(160, 120, 200); 
+  --Mint-Green: rgb(100, 180, 140); 
+  --Sky-Blue: rgb(70, 160, 220); 
+  --Butter-Yellow: rgb(245, 210, 80); 
+  --Peach: rgb(255, 160, 120); */
+
+  --Soft-Rose: rgb(255, 182, 193);
+  --Lavender: rgb(200, 162, 200);
+  --Mint-Green: rgb(152, 211, 181);
+  --Sky-Blue: rgb(135, 206, 235);
+  --Butter-Yellow: rgb(255, 239, 186);
+  --Peach: rgb(255, 218, 185);
+}
