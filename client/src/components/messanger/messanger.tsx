@@ -132,11 +132,6 @@ function Messanger() {
       </section>
       <section className="printable" ref={messagesRef}>
         <div className="message-content" id="printable">
-          {/* {!messagesFromBackend.length && (
-            <p className="ent-message">
-              Sois le premier à dire quelque chose...
-            </p>
-          )} */}
           {messagesFromBackend
             .filter((i) => i.message !== "")
             .map((m) => (

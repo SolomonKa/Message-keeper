@@ -1,6 +1,6 @@
 import type { RequestHandler } from "express";
 
-import MessageRepository from "./messageRepository";
+import MessageRepository from "./MessageRepository";
 
 const add: RequestHandler = async (req, res, next) => {
   try {
