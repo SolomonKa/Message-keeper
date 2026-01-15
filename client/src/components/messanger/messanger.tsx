@@ -1,6 +1,6 @@
 import Cards from "../Cards/Cards";
 import "./messanger.css";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type MessageType from "../../type/MessageType";
 
 type placeholderType = {
@@ -34,6 +34,8 @@ function Messanger() {
   );
   const [placeholders, setPlaceholders] =
     useState<placeholderType>(initialPlaceholder);
+
+  const messagesRef = useRef<HTMLDivElement>(null);
 
   const handleInputs = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
@@ -91,7 +93,7 @@ function Messanger() {
     <>
       <section className="main-section">
         <div className="main-container">
-          <h1 className="title">Gardien des souhaits pour Kevin</h1>
+          <h1 className="title">Wish Keeper for Kevin</h1>
           <h2 className="sub-title">Partage tes vœux, pensées ou blagues</h2>
           <form className="message-input-wraper">
             <textarea
@@ -116,6 +118,11 @@ function Messanger() {
                 e.preventDefault();
                 setPlaceholders(initialPlaceholder);
                 fetchData();
+
+                messagesRef.current?.scrollIntoView({
+                  behavior: "smooth",
+                  block: "end",
+                });
               }}
             >
               Ajouter un Vœu
@@ -123,8 +130,13 @@ function Messanger() {
           </form>
         </div>
       </section>
-      <section className="printable">
+      <section className="printable" ref={messagesRef}>
         <div className="message-content" id="printable">
+          {/* {!messagesFromBackend.length && (
+            <p className="ent-message">
+              Sois le premier à dire quelque chose...
+            </p>
+          )} */}
           {messagesFromBackend
             .filter((i) => i.message !== "")
             .map((m) => (
@@ -132,9 +144,13 @@ function Messanger() {
             ))}
         </div>
         <div className="print-button">
-          <button type="button" onClick={() => window.print()}>
-            Print Messages
-          </button>
+          {messagesFromBackend.length ? (
+            <button type="button" onClick={() => window.print()}>
+              Imprimer la Page
+            </button>
+          ) : (
+            <p className="sub-title">Be the first one to say something...</p>
+          )}
         </div>
       </section>
     </>

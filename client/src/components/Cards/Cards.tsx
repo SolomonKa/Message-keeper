@@ -10,10 +10,10 @@ function Cards({ message }: CardProps) {
     <>
       <div className="card" style={{ backgroundColor: message.color }}>
         <p className="card-message">{message.message}</p>
-        {message.user_name !== "" ? (
+        {message.user_name !== null ? (
           <p className="card-author">{message.user_name}</p>
         ) : (
-          "Anonymous"
+          <p className="card-author">Anonymous</p>
         )}
       </div>
     </>

@@ -5,11 +5,8 @@ import MessageRepository from "./messageRepository";
 const add: RequestHandler = async (req, res, next) => {
   try {
     const InputContent = req.body;
-    console.log(InputContent);
 
     const insertId = await MessageRepository.create(InputContent);
-
-    console.log("succesfully added with ID", insertId);
 
     res.status(201).json({
       succes: true,
