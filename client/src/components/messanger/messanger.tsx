@@ -11,12 +11,23 @@ type placeholderType = {
 const initialPlaceholder = {
   text: "Écrit ton souhait, une blague ou quoi que ce soit d'autre...",
   name: "Signe si tu sohuet...",
+  color: "",
 };
+
+const colors = [
+  "var(--Soft-Rose)",
+  "var(--Lavender)",
+  "var(--Mint-Green)",
+  "var(--Sky-Blue)",
+  "var(--Butter-Yellow)",
+  "var(--Peach)",
+];
 
 function Messanger() {
   const [inputContent, setInputContent] = useState<MessageType>({
     message: "",
     user_name: null,
+    color: "",
   });
   const [messagesFromBackend, setMessagesFromBackend] = useState<MessageType[]>(
     [],
@@ -29,10 +40,13 @@ function Messanger() {
   ) => {
     const { name, value } = e.target;
 
+    const indx = Math.floor(Math.random() * colors.length);
+
     setInputContent((prev) => {
       return {
         ...prev,
         [name === "content" ? "message" : name]: value,
+        color: colors[indx],
       };
     });
   };
@@ -56,7 +70,7 @@ function Messanger() {
       const newMessage = await res.json();
       console.log("Message inserted", newMessage);
 
-      setInputContent({ message: "", user_name: null });
+      setInputContent({ message: "", user_name: null, color: "" });
       await fetchAllMessages();
     } catch (err) {
       console.error("Error", err);
@@ -117,9 +131,11 @@ function Messanger() {
               <Cards message={m} key={m.id} />
             ))}
         </div>
-        <button type="button" onClick={() => window.print()}>
-          Print Messages
-        </button>
+        <div className="print-button">
+          <button type="button" onClick={() => window.print()}>
+            Print Messages
+          </button>
+        </div>
       </section>
     </>
   );

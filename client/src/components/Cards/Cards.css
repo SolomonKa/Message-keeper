@@ -12,6 +12,10 @@
   margin: 1rem;
 }
 
+.card-message {
+  line-height: 1.5;
+}
+
 .card-author {
   align-self: self-end;
   padding-top: 1rem;

@@ -25,12 +25,12 @@ body {
   background-color: var(--background);
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
   margin-bottom: 3rem;
 }
 
 .printable {
   max-width: 94%;
+  margin: 0 auto;
 }
 
 @media print {
